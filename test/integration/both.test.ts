@@ -84,7 +84,7 @@ describe.skipIf(!present)(`both extensions on connectome-host at ${HOST}`, () =>
     try {
       host.readPanelSnapshot = (await import(join(HOST, 'src', 'extension-panels.ts'))).readPanelSnapshot;
     } catch {
-      // a host without S3
+      // a host without extension panels
     }
     dir = mkdtempSync(join(tmpdir(), 'cxboth-'));
     const recipePath = join(dir, 'recipe.json');
@@ -134,7 +134,7 @@ describe.skipIf(!present)(`both extensions on connectome-host at ${HOST}`, () =>
     expect(new Set(tools).size).toBe(tools.length);
   });
 
-  test('both panels are main-area tabs (readPanelSnapshot) where the host has S3', async () => {
+  test('both panels are main-area tabs (readPanelSnapshot) where the host has extension panels', async () => {
     if (!(registry.panels instanceof Map) || !host.readPanelSnapshot) {
       expect(registry.panels).toBeUndefined();
       console.log(`[both] host=${HOST} has no registerPanel; no tabs`);

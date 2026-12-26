@@ -5,7 +5,7 @@
  * branch, as #785's did); an event carries the row of the tool call that
  * made it, so undoing that turn undoes it (R1-5). The list is shown as a
  * stored `afterUser` row of the owner's history (never a system block,
- * R1-19), with `metadata.source = { id: "future-list", revision }` (S2).
+ * R1-19), with `metadata.source = { id: "future-list", revision }` (injection source marks).
  *
  * Kept current (R1-7) and bounded (R1-8), with gatherContext a pure read
  * (R1-16): the copy the list would have now is rendered from the log, and

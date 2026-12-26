@@ -8,7 +8,7 @@
  * loadExtensions (calling `register`), the extension module from the
  * registry, buildFrameworkStrategy, buildFrameworkAgentConfig and the
  * recipe's formatter (anthropic-xml, so the scripted model can call tools).
- * Run it against a host with S3 and against one without to see the panel
+ * Run it against a host with extension panels and against one without to see the panel
  * degrade.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
@@ -76,7 +76,7 @@ beforeAll(async () => {
   try {
     host.readPanelSnapshot = (await import(join(HOST, 'src', 'extension-panels.ts'))).readPanelSnapshot;
   } catch {
-    // a host without S3
+    // a host without extension panels
   }
   dir = mkdtempSync(join(tmpdir(), 'cxfuture-host-'));
   const recipePath = join(dir, 'recipe.json');
@@ -127,7 +127,7 @@ describe(`connectome-host at ${HOST}`, () => {
     const hasS3 = registry.panels instanceof Map;
     if (hasS3) expect([...registry.panels!.keys()]).toEqual(['future']);
     else expect(registry.panels).toBeUndefined();
-    console.log(`[integration] host=${HOST} S3(registerPanel)=${hasS3} S2(source marks)=${storedSourceSupported}`);
+    console.log(`[integration] host=${HOST} registerPanel=${hasS3} sourceMarks=${storedSourceSupported}`);
   });
 
   test('future: add → placed → resolve → scored, and the placed list follows', async () => {
@@ -189,7 +189,7 @@ describe(`connectome-host at ${HOST}`, () => {
     expect(requestText(agentRequests.at(-1)!)).toContain('- T2: Rotate the CI disks');
   }, 60_000);
 
-  test('panel: a data-only snapshot where the host has S3', async () => {
+  test('panel: a data-only snapshot where the host has extension panels', async () => {
     if (!(registry.panels instanceof Map) || !host.readPanelSnapshot) {
       expect(registry.panels).toBeUndefined();
       return;

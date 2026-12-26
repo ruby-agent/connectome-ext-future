@@ -8,7 +8,7 @@
  *
  * `register` checks the config (a mistake refuses the host's start, named),
  * registers the future module, and, on a host that offers `registerPanel`
- * (S3), an operator-only "Future" main-area tab. On a host without it the
+ * (extension panels), an operator-only "Future" main-area tab. On a host without it the
  * package runs the same, with no tab, and says so in one log line.
  *
  * Everything `register` makes is local to the call: two loads (two hosts in
@@ -28,7 +28,7 @@ interface FactoryContext {
   timeZone?: string;
 }
 
-/** The host's ExtensionApi, as far as this package uses it; registerPanel only on a host with S3. */
+/** The host's ExtensionApi, as far as this package uses it; registerPanel only on a host with extension panels. */
 export interface ExtensionApiLike {
   registerModule(factory: (ctx: FactoryContext) => unknown): void;
   registerPanel?(panel: { id: string; label: string; snapshot(ctx: { agentName: string }): PanelData | Promise<PanelData> }): void;
@@ -50,7 +50,7 @@ export function register(api: ExtensionApiLike, rawConfig: Record<string, unknow
     agents: config.agents,
     timeZone: config.timeZone ?? ctx.timeZone ?? 'UTC',
   })));
-  // S3, feature-detected: no registerPanel, no tab, nothing else changes.
+  // Extension panels, feature-detected: no registerPanel, no tab, nothing else changes.
   if (config.panel && typeof api.registerPanel === 'function') {
     api.registerPanel({ id: FUTURE_PANEL, label: FUTURE_PANEL_LABEL, snapshot: (c) => futurePanel(live.future, c.agentName) });
     live.panels.push(FUTURE_PANEL);

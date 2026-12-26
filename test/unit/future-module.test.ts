@@ -172,7 +172,7 @@ describe('R1-15: the panel is operator-only', () => {
     expect(JSON.stringify(data)).toContain('Brier (first probability)');
   });
 
-  test('without registerPanel (a host before S3) nothing is registered, one line says so, and the module runs', async () => {
+  test('without registerPanel (a host without extension panels) nothing is registered, one line says so, and the module runs', async () => {
     const warned: string[] = [];
     const warn = console.warn;
     console.warn = (...a: unknown[]) => { warned.push(a.join(' ')); };

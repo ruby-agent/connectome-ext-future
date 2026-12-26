@@ -19,6 +19,6 @@ export const FUTURE_NAMESPACE = 'future';
 /** Module log state (`modules/future/events` in the session store). */
 export const FUTURE_LOG = 'events';
 
-/** Panel id (S3, when the host offers registerPanel): a main-area tab. */
+/** Panel id (when the host offers registerPanel): a main-area tab. */
 export const FUTURE_PANEL = 'future';
 export const FUTURE_PANEL_LABEL = 'Future';

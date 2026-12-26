@@ -1,5 +1,5 @@
 /**
- * The Future panel (S3: ExtensionApi.registerPanel, when the host has it),
+ * The Future panel (ExtensionApi.registerPanel, when the host has it),
  * shown as a main-area tab.
  * Data only: key/value, table and card sections the host draws with its one
  * generic component. Operator-only: no `observerScope` is set, so an

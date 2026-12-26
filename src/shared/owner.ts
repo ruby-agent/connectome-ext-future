@@ -122,7 +122,7 @@ export interface PlacedRow {
   sequence: number;
   timestamp: number;
   text: string;
-  /** S2: the source reference the row's mark kept, where the framework keeps one. */
+  /** Injection source marks: the source reference the row's mark kept, where the framework keeps one. */
   source?: { id: string; revision?: string };
   /** undefined: the framework can't say. */
   status?: string;
@@ -131,7 +131,7 @@ export interface PlacedRow {
 type MarkReader = (metadata: unknown) => { agent: string; namespace: string; source?: { id: string; revision?: string } } | undefined;
 const markOf: MarkReader = (agentFramework as unknown as { storedInjectionMarkOf: MarkReader }).storedInjectionMarkOf;
 
-/** Whether the installed agent-framework keeps a stored injection's source reference (S2). */
+/** Whether the installed agent-framework keeps a stored injection's source reference (injection source marks). */
 export const storedSourceSupported: boolean =
   typeof (agentFramework as Record<string, unknown>).injectionSourceOf === 'function';
 

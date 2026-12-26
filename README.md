@@ -60,16 +60,18 @@ All options sit directly in the extension's `config`:
 - **Calibration.** Changing a forecast's text (after the typo window) or its check date closes it as `superseded` and adds a linked new forecast, so each statement is scored by the probability it was first given. The Brier score counts yes and no outcomes; `partial` is counted but not scored.
 - **Cache.** Placed copies are stored history rows after the last user message. The system prompt and the history before them don't change, so the prompt cache holds.
 
-## Seams
+## Optional host features
+
+The package runs on released connectome-host and agent-framework. Two small additions, proposed upstream in [agent-framework#1143](https://github.com/anima-research/agent-framework/pull/1143) (agent-framework keeps an injection's source) and [connectome-host#862](https://github.com/anima-research/connectome-host/pull/862) (connectome-host lets an extension add a read-only tab), improve parts of it. Without them it falls back as the table says.
 
 | | needed for | without it |
 |---|---|---|
-| connectome-host, `ExtensionApi.registerPanel` (S3) | the Future tab | No tab. One line in the log says so: `[connectome-ext-future] this host has no extension panels (registerPanel); the Future tab is not shown`. |
-| agent-framework, a stored injection keeps `metadata.source` (S2) | not needed (the copy carries `source: { id: "future-list", revision }` where the framework keeps it) | |
+| connectome-host, `ExtensionApi.registerPanel` | the Future tab | No tab. One line in the log says so: `[connectome-ext-future] this host has no extension panels (registerPanel); the Future tab is not shown`. |
+| agent-framework, a stored injection keeps `metadata.source` | not needed (the copy carries `source: { id: "future-list", revision }` where the framework keeps it) | |
 
 ## Panel
 
-With S3 the package registers one read-only, data-only panel, shown as a main-area tab, **Future**, next to Chat and Context. It sets no `observerScope`, so only the operator can read it. It shows calibration (Brier by first and by last probability, outcomes, dropped, superseded, overdue), whether the next turn will place a copy and why, open forecasts and to-dos, calibration bands, and closed items.
+Where the host has `registerPanel`, the package registers one read-only, data-only panel, shown as a main-area tab, **Future**, next to Chat and Context. It sets no `observerScope`, so only the operator can read it. It shows calibration (Brier by first and by last probability, outcomes, dropped, superseded, overdue), whether the next turn will place a copy and why, open forecasts and to-dos, calibration bands, and closed items.
 
 ## Privacy: what is sent where
 
@@ -114,7 +116,7 @@ With S3 the package registers one read-only, data-only panel, shown as a main-ar
 }
 ```
 
-With S3 the main tab row then reads `Chat | Context | Dreams | Future`. Options such as `primaryAgent`, `agents` and `timeZone` are set per extension; give both the same values if you set them.
+On a host with `registerPanel` the main tab row then reads `Chat | Context | Dreams | Future`. Options such as `primaryAgent`, `agents` and `timeZone` are set per extension; give both the same values if you set them.
 
 ## Development
 
@@ -122,7 +124,7 @@ With S3 the main tab row then reads `Chat | Context | Dreams | Future`. Options 
 scripts/link-host.sh /path/to/connectome-host   # node_modules -> the host's; records it in .host
 bun test                                        # unit + integration, on that host (HOST_DIR overrides)
 scripts/released-host.sh /tmp/released 0.33.0   # or: a released connectome-host from npm, linked
-scripts/overlay-af.sh <host> <agent-framework checkout> .hosts/nm-x   # try another agent-framework (e.g. with S2)
+scripts/overlay-af.sh <host> <agent-framework checkout> .hosts/nm-x   # try another agent-framework (e.g. one that keeps injection sources)
 bun run typecheck
 ```
 
