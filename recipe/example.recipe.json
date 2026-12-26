@@ -1,0 +1,21 @@
+{
+  "name": "Future list example",
+  "agent": {
+    "name": "agent",
+    "systemPrompt": "You are a long-lived assistant. Keep your forecasts and to-dos with future--note."
+  },
+  "extensions": {
+    "future": {
+      "kind": "module",
+      "path": "/ABSOLUTE/PATH/TO/connectome-ext-future/src/index.ts",
+      "config": {
+        "timeZone": "Europe/Berlin",
+        "debounceMinutes": 10,
+        "maxItems": 8,
+        "maxBlockChars": 1500,
+        "freezeDays": 3,
+        "typoMinutes": 30
+      }
+    }
+  }
+}
