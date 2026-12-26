@@ -2,6 +2,8 @@
 
 An opt-in [connectome-host](https://github.com/anima-research/connectome-host) recipe extension that gives one agent a **future list**: forecasts (a statement, a probability, a check date, a basis) and to-dos, kept with `future--note`. A short list of what is open is placed in the agent's history whenever it changes, and resolved forecasts are scored for calibration.
 
+![The Future tab in the connectome-host Web UI](docs/panel-Future.png)
+
 Its companion, [`@ruby-agent/connectome-ext-dreams`](#using-both), keeps the agent's dreams. The two are independent packages; load either or both (see "Using both").
 
 It needs no change to agent-framework, context-manager or connectome-host. Where the host offers the newer panel seam, it uses it; where it doesn't, it runs the same without it (see "Seams").
